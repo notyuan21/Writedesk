@@ -46,7 +46,7 @@ mark{background:#ffe48a;color:#111}
 .hit b{font:600 12px system-ui,sans-serif;color:var(--ac);display:block}
 .tag{font:11px system-ui,sans-serif;border-radius:10px;padding:1px 8px;background:var(--ac2);color:var(--ac)}
 .tag.x{background:var(--eb);color:var(--er)}
-</style></head><body>
+.is a.kb{font:12px system-ui,sans-serif;margin-left:8px;color:var(--ac)}.hit a{color:var(--ac)}</style></head><body>
 <header><h1>WriteDesk</h1><div class="sub">Asisten penulisan kedinasan pribadi · prototipe v0.1 · pemeriksaan berbasis aturan, berjalan di peramban Anda</div>
 <nav id="nav"><button data-t="ed" class="on">Editor &amp; Pemeriksa</button><button data-t="sr">Pembuat Surat</button><button data-t="kc">Knowledge Center</button><button data-t="ab">Catatan</button></nav></header>
 <main>
@@ -80,7 +80,8 @@ Kantor Imigrasi Kelas I TPI Jakarta Timur</textarea>
 <section id="kc"><div class="grid">
 <div class="card"><b style="font:600 14px system-ui">Tambah dokumen pedoman</b>
 <label>Judul</label><input id="k_t" placeholder="Kepmenimipas … tentang Tata Naskah Dinas">
-<div class="grid" style="gap:8px"><div><label>Jenis</label><select id="k_k"><option>Peraturan</option><option>Pedoman internal</option><option>Ejaan/bahasa</option><option>Contoh surat</option></select></div><div><label>Nomor/tahun</label><input id="k_r"></div></div>
+<div class="grid" style="gap:8px"><div><label>Jenis</label><select id="k_k"><option>Peraturan</option><option>Pedoman internal</option><option>Ejaan/bahasa</option><option>Contoh surat</option><option>Tautan/sumber online</option></select></div><div><label>Nomor/tahun</label><input id="k_r"></div></div>
+<label>Tautan sumber (opsional)</label><input id="k_u" placeholder="https://kbbi.kemdikbud.go.id/ atau tautan peraturan">
 <label>Berkas (.pdf / .docx / .txt / .md)</label><input type="file" id="k_f" accept=".pdf,.docx,.txt,.md"><div class="note" id="k_s"></div>
 <label>Atau tempel isi dokumen</label><textarea id="k_x"></textarea>
 <button class="b" id="k_add">Simpan ke Knowledge Center</button>
@@ -95,7 +96,7 @@ Kantor Imigrasi Kelas I TPI Jakarta Timur</textarea>
 <section id="ab"><div class="card" style="font:14px/1.6 system-ui,sans-serif">
 <p><b>Sudah berfungsi di prototipe</b>: pemeriksa ejaan, ragam formal, keborosan kalimat, dan tanda baca (Indonesia dan Inggris, daftar aturan kecil); pembuat surat dinas dengan pratinjau; Knowledge Center dengan status berlaku/dicabut dan pencarian kata kunci yang menyebut dokumen sumbernya.</p>
 <p><b>Belum ada</b>: pemahaman AI atas isi Knowledge Center (menilai teks terhadap pedoman, menulis ulang, saran isi surat), penyimpanan lintas perangkat, dan pencarian semantik. Saat ini pedoman dipakai untuk mencari rujukan pada tiap temuan, belum untuk menilai teks.</p>
-<p><b>Penting</b>: daftar aturan bahasa di sini sengaja ringkas dan harus dicek ke KBBI/PUEBI. Isi tata naskah dinas hanya valid jika bersumber dari dokumen resmi yang Anda unggah.</p></div></section>
+<p><b>Penting</b>: daftar aturan bahasa di sini sengaja ringkas dan harus dicek ke KBBI Daring/EYD V. Isi tata naskah dinas hanya valid jika bersumber dari dokumen resmi yang Anda unggah.</p></div></section>
 </main>
 <script>(()=>{var g=(e,r)=>()=>{try{return r||e((r={exports:{}}).exports,r),r.exports}catch(i){throw r=0,i}};var $=g((yr,H)=>{H.exports=function(r){return r!=null&&r.constructor!=null&&typeof r.constructor.isBuffer=="function"&&r.constructor.isBuffer(r)}});var K=g((Sr,J)=>{"use strict";J.exports=ke;var Xe=[];function ke(e,r){var i=0,t;if(!r)return Xe;if(e.FLAG==="long"){for(t=new Array(Math.ceil(r.length/2));i<r.length;)t[i/2]=r.slice(i,i+2),i+=2;return t}return r.split(e.FLAG==="num"?",":"")}});var ee=g((Lr,Z)=>{"use strict";var _e=K();Z.exports=$e;var Ve=[].push,M="etaoinshrdlcumwfgypbvkjxqz".split(""),I=/\s+/,He=["qwertzuop","yxcvbnm","qaw","say","wse","dsx","sy","edr","fdc","dx","rft","gfv","fc","tgz","hgb","gv","zhu","jhn","hb","uji","kjm","jn","iko","lkm"];function $e(e){var r=Object.create(null),i=Object.create(null),t=Object.create(null),s=[],l={in:[],out:[]},n=[],h=e.toString("utf8"),f=[],c=0,a=h.indexOf(`
 `),o,R,u,d,O,E,m,x,q,v,N,p,A;for(t.KEY=[];a>-1;)C(h.slice(c,a)),c=a+1,a=h.indexOf(`
@@ -138,6 +139,10 @@ for(const m of t.matchAll(W('dimana')))add(m,'Tata bahasa','“dimana” sebagai
 for(const m of t.matchAll(/(?<![\p{L}-])(?:me|di|ter|ber)\p{L}*?(?:lanjut|bantu|kerja|tanya|bilang|kasih|kirim|urus|siap|baca|tulis|ambil|beri|beli|tunggu|laku|cari|buat|lihat)in(?![\p{L}-])/giu))if(!NB[m[0].toLowerCase()])add(m,'Ragam','Akhiran “-in” pada “'+m[0]+'” bersifat percakapan; bentuk baku memakai “-i” atau “-kan”.',null);
 }else{A(EN,'Spelling','Misspelling:');B(EW,'Style','Wordy/informal:');
 for(const m of t.matchAll(/\b(\w+)n[’']t\b|\b(it|that|there|we|they|i|you)[’'](s|re|ve|ll|d)\b/gi))add(m,'Register','Contraction “'+m[0]+'”: spell out in formal writing.',null);}
+if(l==='id'){const V={hadiri:['hadir','menghadiri'],laporkan:'melaporkan',lakukan:'melakukan',ikuti:'mengikuti',kerjakan:'mengerjakan',sampaikan:'menyampaikan',tindaklanjuti:'menindaklanjuti',selesaikan:'menyelesaikan',terima:'menerima',periksa:'memeriksa',hubungi:'menghubungi',buat:'membuat',kirim:'mengirim',ajukan:'mengajukan',setujui:'menyetujui',laksanakan:'melaksanakan',bahas:'membahas',usulkan:'mengusulkan',proses:'memproses',koordinasikan:'mengoordinasikan',tandatangani:'menandatangani',undang:'mengundang'};
+for(const m of t.matchAll(/(?<![\p{L}-])(telah|sudah|akan|sedang|belum|pernah)\s+(\p{L}+)(?![\p{L}-])/giu)){const f=V[m[2].toLowerCase()];if(!f)continue;const pm={index:m.index+m[0].length-m[2].length,0:m[2]};
+if(Array.isArray(f)){add(pm,'Tata bahasa','Setelah \u201c'+m[1]+'\u201d, \u201c'+m[2]+'\u201d kurang tepat: kata kerja transitif perlu awalan me- dan objek (\u201cmenghadiri acara\u201d), atau pakai bentuk tanpa objek (\u201chadir pada \u2026\u201d).',null,'e');o[o.length-1].sug=f.map(z=>cap(m[2],z))}
+else add(pm,'Tata bahasa','Bentuk \u201c'+m[2]+'\u201d setelah \u201c'+m[1]+'\u201d sebaiknya berawalan me-: \u201c'+cap(m[2],f)+'\u201d.',cap(m[2],f),'e')}}
 if(l==='id'&&loadSp()){const stt=/^[\s]*$/;for(const m of t.matchAll(/\p{L}+(?:[-’']\p{L}+)*/gu)){const tok=m[0];if(o.some(x=>m.index<x.i+x.n&&x.i<m.index+tok.length))continue;
 let k=m.index-1;while(k>=0&&/[ \t"“(]/.test(t[k]))k--;const start=k<0||/[.!?\n:]/.test(t[k]);
 if(tok.length>1&&tok===tok.toUpperCase())continue;if(!start&&/^\p{Lu}/u.test(tok))continue;
@@ -160,20 +165,21 @@ for(const q of tr){const h=kcFind(q);if(h)return'<div class="note" style="margin
 let sp=null,dictSeen={},PD=[];try{PD=JSON.parse(localStorage.getItem('wd_pd')||'[]')}catch(e){}
 function loadSp(){if(sp)return sp;try{sp=window.nspell(window.DICT.aff,window.DICT.dic);PD.forEach(w=>sp.add(w))}catch(e){sp=null}return sp}
 function addWord(w){PD.push(w);try{localStorage.setItem('wd_pd',JSON.stringify(PD))}catch(e){}if(sp)sp.add(w);dictSeen={}}
-const sugB=(x,k)=>(x.sug||[]).map(s=>'<button data-k="'+k+'" data-s="'+esc(s)+'">'+esc(s)+'</button>').join('')+(x.w?'<button data-k="'+k+'" data-add="1">Tambah ke kamus</button>':'');
+const sugB=(x,k)=>(x.sug||[]).map(s=>'<button data-k="'+k+'" data-s="'+esc(s)+'">'+esc(s)+'</button>').join('')+(x.w?'<button data-k="'+k+'" data-add="1">Tambah ke kamus</button><a class="kb" href="https://kbbi.kemdikbud.go.id/entri/'+encodeURIComponent(x.w)+'" target="_blank" rel="noopener">Cek di KBBI Daring</a>':'');
 function pack(){const t=$('#txt').value;cur=check(t,$('#lang').value);const L=['Saya sedang menyusun tulisan kedinasan. Mohon nilai teks di bawah berdasarkan kutipan sumber yang saya lampirkan. Klasifikasikan temuan sebagai Benar / Salah / Tidak efektif / Saran, sebutkan sumber (judul dan paragraf) untuk setiap temuan, dan jangan mengubah substansi, nama, NIP, nomor, tanggal, atau data administratif tanpa persetujuan saya. Jika sumber tidak cukup, katakan terus terang.','','TEKS:',t,''];
 if(cur.length){L.push('TEMUAN PEMERIKSA OTOMATIS:');cur.slice(0,25).forEach(x=>L.push('- ['+x.type+'] '+x.msg))}
 const ws=[...new Set((t.toLowerCase().match(/\p{L}{5,}/gu)||[]))];const hits=[];
 docs.forEach(d=>{if(!d.ok)return;d.text.split(/\n+/).forEach((p,n)=>{if(p.length<30)return;const lp=p.toLowerCase();let sc=0;ws.forEach(w=>{if(lp.includes(w))sc++});if(sc)hits.push({d,p,n,sc})})});
 hits.sort((a,b)=>b.sc-a.sc);L.push('','KUTIPAN SUMBER (dari Knowledge Center, hanya dokumen berstatus berlaku):');
 if(!hits.length)L.push('(tidak ada kutipan yang cocok)');hits.slice(0,6).forEach(h=>L.push('['+h.d.title+(h.d.ref?', '+h.d.ref:'')+', paragraf '+(h.n+1)+'] '+h.p.slice(0,500)));
+const lk=docs.filter(d=>d.ok&&d.url);if(lk.length){L.push('','SUMBER TAUTAN (bacalah bila perlu):');lk.forEach(d=>L.push('- '+d.title+': '+d.url))}
 const out=L.join('\n'),box=$('#pack');box.style.display='block';box.value=out;box.select();
 try{navigator.clipboard.writeText(out).then(()=>{$('#pk').textContent='Tersalin \u2713'},()=>{$('#pk').textContent='Blok teks, salin manual'})}catch(e){$('#pk').textContent='Blok teks, salin manual'}
 setTimeout(()=>$('#pk').textContent='Salin untuk Claude',2500)}
 let cur=[];
 function run(){const t=$('#txt').value;cur=check(t,$('#lang').value);const w=t.trim().split(/\s+/).filter(Boolean).length,s=t.split(/[.!?]+(\s|$)/).filter(x=>x&&x.trim()).length;
 $('#st').textContent=w+' kata · '+s+' kalimat · rata-rata '+(s?(w/s).toFixed(1):0)+' kata/kalimat';
-$('#res').innerHTML=cur.length?cur.map((x,k)=>'<div class="is '+(x.lv==='e'?'er':'')+'"><span class="t">'+x.type+'</span> · '+esc(x.msg)+'<br><q>…'+esc(t.slice(Math.max(0,x.i-20),x.i+x.n+20).replace(/\n/g,' '))+'…</q>'+ref(x,t)+(x.fix!=null?'<button data-k="'+k+'">Terapkan</button>':'')+sugB(x,k)+'</div>').join(''):(t.trim()?'<p class="ok">Tidak ada temuan dari aturan yang tersedia. Catatan: pemeriksa ini belum membaca isi Knowledge Center untuk menilai teks, hanya mencarikan rujukan pada temuan. Tetap cek ke KBBI/PUEBI.</p>':'<p class="note">Teks masih kosong.</p>');
+$('#res').innerHTML=cur.length?cur.map((x,k)=>'<div class="is '+(x.lv==='e'?'er':'')+'"><span class="t">'+x.type+'</span> · '+esc(x.msg)+'<br><q>…'+esc(t.slice(Math.max(0,x.i-20),x.i+x.n+20).replace(/\n/g,' '))+'…</q>'+ref(x,t)+(x.fix!=null?'<button data-k="'+k+'">Terapkan</button>':'')+sugB(x,k)+'</div>').join(''):(t.trim()?'<p class="ok">Tidak ada temuan dari aturan yang tersedia. Catatan: pemeriksa ini belum membaca isi Knowledge Center untuk menilai teks, hanya mencarikan rujukan pada temuan. Tetap cek ke KBBI Daring/EYD V.</p>':'<p class="note">Teks masih kosong.</p>');
 $('#res').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=cur[b.dataset.k];if(b.dataset.add)addWord(x.w);else if(b.dataset.s!==undefined)apply([{...x,fix:b.dataset.s}]);else apply([x]);run()})}
 function apply(list){let t=$('#txt').value;list.filter(x=>x.fix!=null).sort((a,b)=>b.i-a.i).forEach(x=>{t=t.slice(0,x.i)+x.fix+t.slice(x.i+x.n)});$('#txt').value=t}
 $('#pk').onclick=pack;$('#chk').onclick=run;$('#fixall').onclick=()=>{const seen=[];const l=check($('#txt').value,$('#lang').value).filter(x=>x.fix!=null).filter(x=>{if(seen.some(s=>x.i<s.i+s.n&&s.i<x.i+x.n))return false;seen.push(x);return true});apply(l);run()};
@@ -190,7 +196,8 @@ $('#cp').onclick=()=>{const e=$('#lt');if(!e)return;const r=document.createRange
 /* Knowledge Center */
 let docs=[];try{docs=JSON.parse(localStorage.getItem('wd_docs')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('wd_docs',JSON.stringify(docs))}catch(e){}};
-function rl(){$('#k_l').innerHTML=docs.length?docs.map((d,i)=>'<div class="hit"><b>'+esc(d.title)+'</b>'+esc(d.kind)+(d.ref?' · '+esc(d.ref):'')+' <span class="tag '+(d.ok?'':'x')+'">'+(d.ok?'berlaku':'dicabut/tidak berlaku')+'</span> · '+d.text.length+' karakter<br><button class="b g" data-s="'+i+'">Ubah status</button><button class="b g" data-d="'+i+'">Hapus</button></div>').join(''):'<p class="note">Belum ada dokumen.</p>';
+const lnk=d=>d.url&&/^https?:\/\//.test(d.url)?' · <a href="'+esc(d.url)+'" target="_blank" rel="noopener">buka tautan</a>':'';
+function rl(){$('#k_l').innerHTML=docs.length?docs.map((d,i)=>'<div class="hit"><b>'+esc(d.title)+'</b>'+esc(d.kind)+(d.ref?' · '+esc(d.ref):'')+' <span class="tag '+(d.ok?'':'x')+'">'+(d.ok?'berlaku':'dicabut/tidak berlaku')+'</span> · '+d.text.length+' karakter'+lnk(d)+'<br><button class="b g" data-s="'+i+'">Ubah status</button><button class="b g" data-d="'+i+'">Hapus</button></div>').join(''):'<p class="note">Belum ada dokumen.</p>';
 $('#k_l').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{docs[b.dataset.s].ok=!docs[b.dataset.s].ok;save();rl()});
 $('#k_l').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{docs.splice(b.dataset.d,1);save();rl()})}
 $('#k_f').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!$('#k_t').value)$('#k_t').value=f.name.replace(/\.\w+$/,'');const s=$('#k_s');s.textContent='Membaca berkas…';
@@ -200,7 +207,7 @@ else if(ext==='docx'){if(!window.mammoth)throw new Error('pustaka DOCX tidak ter
 else tx=await f.text();
 $('#k_x').value=tx;s.textContent=tx.trim().length<50?'Hampir tidak ada teks yang terbaca (mungkin PDF pindai).':'Terbaca '+tx.length+' karakter. Klik Simpan untuk memasukkan ke Knowledge Center.'}
 catch(err){s.textContent='Gagal membaca berkas: '+err.message}};
-$('#k_add').onclick=()=>{if(!v('k_t')||!v('k_x'))return;docs.push({title:v('k_t'),kind:$('#k_k').value,ref:v('k_r'),ok:true,text:$('#k_x').value});save();['k_t','k_r','k_x'].forEach(i=>$('#'+i).value='');rl()};
+$('#k_add').onclick=()=>{if(!v('k_t')||(!v('k_x')&&!v('k_u')))return;docs.push({title:v('k_t'),kind:$('#k_k').value,ref:v('k_r'),ok:true,text:$('#k_x').value,url:v('k_u')});save();['k_t','k_r','k_x','k_u'].forEach(i=>$('#'+i).value='');rl()};
 $('#q_go').onclick=()=>{const q=v('q').toLowerCase().split(/\s+/).filter(x=>x.length>2),out=[];
 docs.forEach(d=>{if($('#q_ok').checked&&!d.ok)return;d.text.split(/\n+/).forEach((p,n)=>{if(p.length<20)return;const lp=p.toLowerCase();let sc=0;q.forEach(k=>{sc+=lp.split(k).length-1});if(sc)out.push({d,p,n,sc})})});
 out.sort((a,b)=>b.sc-a.sc);const top=out.slice(0,8);
