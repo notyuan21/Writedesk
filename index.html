@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WriteDesk – Asisten Penulisan Kedinasan</title>
+<style>
+:root{--bg:#f6f5f1;--sf:#fff;--tx:#1d2330;--mu:#5d6676;--bd:#dcdad2;--ac:#1f4e8c;--ac2:#e8eff8;--wr:#a85a00;--wb:#fdf1de;--er:#a32a2a;--eb:#fbe7e7;--ok:#1d6b3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--sf:#1d222b;--tx:#e8eaee;--mu:#9aa3b2;--bd:#323a47;--ac:#7fb0ee;--ac2:#22303f;--wr:#f0b35c;--wb:#33281a;--er:#f08a8a;--eb:#3a2222;--ok:#7bd199;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171d;--sf:#1d222b;--tx:#e8eaee;--mu:#9aa3b2;--bd:#323a47;--ac:#7fb0ee;--ac2:#22303f;--wr:#f0b35c;--wb:#33281a;--er:#f08a8a;--eb:#3a2222;--ok:#7bd199;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Georgia,"Times New Roman",serif}
+header{padding:18px 20px 0;max-width:1000px;margin:auto}
+h1{font:600 20px/1.2 system-ui,sans-serif;margin:0}
+.sub{color:var(--mu);font:13px system-ui,sans-serif;margin:4px 0 12px}
+nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--bd)}
+nav button{font:500 14px system-ui,sans-serif;background:none;border:0;color:var(--mu);padding:9px 14px;cursor:pointer;border-bottom:2px solid transparent}
+nav button.on{color:var(--ac);border-color:var(--ac)}
+main{max-width:1000px;margin:auto;padding:16px 20px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+label{display:block;font:500 12px system-ui,sans-serif;color:var(--mu);margin:10px 0 3px}
+input,textarea,select{width:100%;font:14px system-ui,sans-serif;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:7px;padding:8px}
+textarea{min-height:120px;resize:vertical;font-family:Georgia,serif;font-size:15px}
+#txt{min-height:300px}
+button.b{font:500 13px system-ui,sans-serif;background:var(--ac);color:var(--sf);border:0;border-radius:7px;padding:8px 13px;cursor:pointer;margin:8px 6px 0 0}
+button.g{background:var(--ac2);color:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row select{width:auto}
+.stat{font:12px system-ui,sans-serif;color:var(--mu);margin-top:8px}
+.is{border-left:3px solid var(--wr);background:var(--wb);border-radius:6px;padding:8px 10px;margin:8px 0;font:13px/1.45 system-ui,sans-serif}
+.is.er{border-color:var(--er);background:var(--eb)}
+.is .t{font-weight:600}.is q{font-family:Georgia,serif;font-size:14px}
+.is button{font:12px system-ui,sans-serif;margin-left:6px;cursor:pointer;background:var(--sf);color:var(--ac);border:1px solid var(--bd);border-radius:5px;padding:2px 8px}
+.ok{color:var(--ok);font:600 14px system-ui,sans-serif}
+.note{font:12px/1.5 system-ui,sans-serif;color:var(--mu);margin:8px 0}
+.letter{background:#fff;color:#111;border:1px solid var(--bd);padding:26px 30px;font:14px/1.5 "Times New Roman",serif;border-radius:4px}
+.letter .kop{text-align:center;font-weight:700;border-bottom:3px double #111;padding-bottom:8px;margin-bottom:14px;text-transform:uppercase}
+.letter .kop small{display:block;font-weight:400;text-transform:none;font-size:12px}
+.letter table{border-collapse:collapse;width:100%}.letter td{vertical-align:top;padding:0 4px 0 0}
+.letter p{margin:10px 0;text-align:justify;white-space:pre-wrap}
+.ttd{margin-left:55%;text-align:center;margin-top:18px}
+mark{background:#ffe48a;color:#111}
+.hit{border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin:8px 0;background:var(--sf);font-size:14px}
+.hit b{font:600 12px system-ui,sans-serif;color:var(--ac);display:block}
+.tag{font:11px system-ui,sans-serif;border-radius:10px;padding:1px 8px;background:var(--ac2);color:var(--ac)}
+.tag.x{background:var(--eb);color:var(--er)}
+</style></head><body>
+<header><h1>WriteDesk</h1><div class="sub">Asisten penulisan kedinasan pribadi · prototipe v0.1 · pemeriksaan berbasis aturan, berjalan di peramban Anda</div>
+<nav id="nav"><button data-t="ed" class="on">Editor &amp; Pemeriksa</button><button data-t="sr">Pembuat Surat</button><button data-t="kc">Knowledge Center</button><button data-t="ab">Catatan</button></nav></header>
+<main>
+<section id="ed" class="on"><div class="grid">
+<div class="card"><label>Teks</label><textarea id="txt" placeholder="Tempel atau ketik draf di sini…"></textarea>
+<div class="row"><select id="lang"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select>
+<button class="b" id="chk">Periksa</button><button class="b g" id="fixall">Terapkan semua perbaikan otomatis</button></div><div class="stat" id="st"></div></div>
+<div class="card"><b style="font:600 14px system-ui">Hasil pemeriksaan</b><div id="res"><p class="note">Klik Periksa untuk menemukan ejaan tidak baku, ragam tidak formal, kalimat boros, kalimat terlalu panjang, dan masalah tanda baca.</p></div></div>
+</div></section>
+
+<section id="sr"><div class="grid">
+<div class="card"><b style="font:600 14px system-ui">Data surat dinas</b>
+<label>Kop (baris 1–3, satu per baris)</label><textarea id="f_kop" style="min-height:70px">Kementerian Imigrasi dan Pemasyarakatan
+Direktorat Jenderal Imigrasi
+Kantor Imigrasi Kelas I TPI Jakarta Timur</textarea>
+<label>Alamat/kontak kop</label><input id="f_alamat" placeholder="[isi alamat, telepon, laman, surel]">
+<div class="grid" style="gap:8px"><div><label>Nomor</label><input id="f_no" placeholder="[nomor surat]"></div><div><label>Sifat</label><select id="f_sifat"><option>Biasa</option><option>Segera</option><option>Sangat Segera</option><option>Rahasia</option></select></div>
+<div><label>Lampiran</label><input id="f_lamp" value="-"></div><div><label>Tempat, tanggal</label><input id="f_tgl" placeholder="Jakarta, 8 Desember 2026"></div></div>
+<label>Hal</label><input id="f_hal" placeholder="Permohonan …">
+<label>Tujuan (Yth.)</label><textarea id="f_tuj" style="min-height:60px" placeholder="Kepala Bagian …&#10;di&#10;   Jakarta"></textarea>
+<label>Paragraf pembuka</label><textarea id="f_buka"></textarea>
+<label>Isi</label><textarea id="f_isi"></textarea>
+<label>Penutup</label><textarea id="f_tup">Demikian disampaikan, atas perhatian dan kerja sama Saudara, kami ucapkan terima kasih.</textarea>
+<label>Jabatan penandatangan</label><input id="f_jab"><label>Nama penandatangan</label><input id="f_nama">
+<label>Tembusan (satu per baris)</label><textarea id="f_tem" style="min-height:60px"></textarea>
+<div class="row"><button class="b" id="mk">Susun surat</button><button class="b g" id="tocheck">Periksa isi di Editor</button><button class="b g" id="cp">Salin teks</button></div></div>
+<div class="card"><b style="font:600 14px system-ui">Pratinjau</b><div id="pv" style="margin-top:8px"><p class="note">Isi formulir lalu klik Susun surat.</p></div>
+<p class="note">Susunan ini templat umum. Cocokkan dengan Kepmenimipas tentang Tata Naskah Dinas yang Anda unggah di Knowledge Center sebelum surat dipakai.</p></div>
+</div></section>
+
+<section id="kc"><div class="grid">
+<div class="card"><b style="font:600 14px system-ui">Tambah dokumen pedoman</b>
+<label>Judul</label><input id="k_t" placeholder="Kepmenimipas … tentang Tata Naskah Dinas">
+<div class="grid" style="gap:8px"><div><label>Jenis</label><select id="k_k"><option>Peraturan</option><option>Pedoman internal</option><option>Ejaan/bahasa</option><option>Contoh surat</option></select></div><div><label>Nomor/tahun</label><input id="k_r"></div></div>
+<label>Berkas (.pdf / .docx / .txt / .md)</label><input type="file" id="k_f" accept=".pdf,.docx,.txt,.md"><div class="note" id="k_s"></div>
+<label>Atau tempel isi dokumen</label><textarea id="k_x"></textarea>
+<button class="b" id="k_add">Simpan ke Knowledge Center</button>
+<p class="note">PDF hasil pindai (berupa gambar) tidak terbaca tanpa OCR. Penyimpanan hanya di peramban ini dan dokumen yang sangat besar bisa melebihi batasnya.</p>
+<b style="font:600 14px system-ui">Daftar dokumen</b><div id="k_l"></div></div>
+<div class="card"><b style="font:600 14px system-ui">Cari rujukan</b>
+<input id="q" placeholder="mis. nomor surat, tembusan, penulisan tanggal" style="margin-top:8px">
+<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="q_ok" checked style="width:auto"> Hanya dokumen berstatus berlaku</label>
+<button class="b" id="q_go">Cari</button><div id="q_r"></div></div>
+</div></section>
+
+<section id="ab"><div class="card" style="font:14px/1.6 system-ui,sans-serif">
+<p><b>Sudah berfungsi di prototipe</b>: pemeriksa ejaan, ragam formal, keborosan kalimat, dan tanda baca (Indonesia dan Inggris, daftar aturan kecil); pembuat surat dinas dengan pratinjau; Knowledge Center dengan status berlaku/dicabut dan pencarian kata kunci yang menyebut dokumen sumbernya.</p>
+<p><b>Belum ada</b>: pemahaman AI atas isi Knowledge Center (menilai teks terhadap pedoman, menulis ulang, saran isi surat), penyimpanan lintas perangkat, dan pencarian semantik. Saat ini pedoman dipakai untuk mencari rujukan pada tiap temuan, belum untuk menilai teks.</p>
+<p><b>Penting</b>: daftar aturan bahasa di sini sengaja ringkas dan harus dicek ke KBBI/PUEBI. Isi tata naskah dinas hanya valid jika bersumber dari dokumen resmi yang Anda unggah.</p></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button,section').forEach(e=>e.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on')});
+const NB={menindaklanjutin:'menindaklanjuti',ditindaklanjutin:'ditindaklanjuti',silahkan:'silakan',analisa:'analisis',resiko:'risiko',aktifitas:'aktivitas',merubah:'mengubah',dirubah:'diubah',nampak:'tampak',kwalitas:'kualitas',kwantitas:'kuantitas',ijin:'izin',tehnik:'teknik',obyek:'objek',subyek:'subjek',praktek:'praktik',apotik:'apotek',azasi:'asasi',sekedar:'sekadar',ketrampilan:'keterampilan',antri:'antre',frekwensi:'frekuensi',sistim:'sistem',disamping:'di samping',diatas:'di atas',dibawah:'di bawah',nopember:'November',standarisasi:'standardisasi',hirarki:'hierarki',telpon:'telepon',nomer:'nomor',jaman:'zaman',atlit:'atlet',effektif:'efektif',jadual:'jadwal',syah:'sah'};
+const INF=['gak','nggak','ga','udah','banget','aja','kayak','gimana','dong','sih','bikin','cuma','gitu'];
+const WD=[['dalam rangka untuk','dalam rangka'],['agar supaya','agar'],['adalah merupakan','merupakan'],['demi untuk','untuk'],['seperti misalnya','seperti'],['naik ke atas','naik'],['mundur ke belakang','mundur'],['para hadirin sekalian','hadirin'],['sangat amat','sangat'],['kurang lebih sekitar','sekitar'],['dikarenakan','karena'],['saling tolong-menolong','tolong-menolong']];
+const EN={recieve:'receive',definately:'definitely',seperate:'separate',occured:'occurred',alot:'a lot',accomodate:'accommodate',untill:'until',wich:'which',adress:'address',goverment:'government',enviroment:'environment'};
+const EW=[['kindly revert','please reply'],['in order to','to'],['very unique','unique'],['due to the fact that','because'],['at this point in time','now']];
+const W=k=>new RegExp('(?<![\\p{L}\\p{N}-])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}\\p{N}-])','giu');
+const cap=(a,b)=>a[0]===a[0].toUpperCase()&&a[0]!==a[0].toLowerCase()?b[0].toUpperCase()+b.slice(1):b;
+function check(t,l){const o=[];const add=(m,type,msg,fix,lv)=>o.push({i:m.index,n:m[0].length,type,msg,fix,lv:lv||'w'});
+const A=(map,type,msg)=>{for(const k in map)for(const m of t.matchAll(W(k)))add(m,type,msg+' “'+m[0]+'” → “'+cap(m[0],map[k])+'”',cap(m[0],map[k]),'e')};
+const B=(arr,type,msg)=>{for(const [k,v] of arr)for(const m of t.matchAll(W(k)))add(m,type,msg+' “'+m[0]+'” → “'+cap(m[0],v)+'”',cap(m[0],v))};
+if(l==='id'){A(NB,'Ejaan','Bentuk tidak baku:');B(WD,'Efektivitas','Kalimat boros:');
+for(const k of INF)for(const m of t.matchAll(W(k)))add(m,'Ragam','Kata “'+m[0]+'” bersifat percakapan; gunakan padanan formal.',null);
+for(const m of t.matchAll(W('dimana')))add(m,'Tata bahasa','“dimana” sebagai kata penghubung tidak baku. Gunakan “yang”, “tempat”, atau pisahkan kalimat. Untuk tanya, tulis “di mana”.',null);
+for(const m of t.matchAll(/(?<![\p{L}-])(?:me|di|ter|ber)\p{L}*?(?:lanjut|bantu|kerja|tanya|bilang|kasih|kirim|urus|siap|baca|tulis|ambil|beri|beli|tunggu|laku|cari|buat|lihat)in(?![\p{L}-])/giu))if(!NB[m[0].toLowerCase()])add(m,'Ragam','Akhiran “-in” pada “'+m[0]+'” bersifat percakapan; bentuk baku memakai “-i” atau “-kan”.',null);
+}else{A(EN,'Spelling','Misspelling:');B(EW,'Style','Wordy/informal:');
+for(const m of t.matchAll(/\b(\w+)n[’']t\b|\b(it|that|there|we|they|i|you)[’'](s|re|ve|ll|d)\b/gi))add(m,'Register','Contraction “'+m[0]+'”: spell out in formal writing.',null);}
+for(const m of t.matchAll(/[ \t]{2,}/g))add(m,'Format','Spasi ganda.',' ','w');
+for(const m of t.matchAll(/ +[,.;:!?]/g))add(m,'Tanda baca','Ada spasi sebelum tanda baca.',m[0].trim());
+for(const m of t.matchAll(/,(?=[^\s\d])/g))add(m,'Tanda baca','Tidak ada spasi setelah koma.',', ');
+for(const m of t.matchAll(/([!?.,;:])\1+(?!\.)/g))if(m[1]!=='.'||m[0].length!==3)add(m,'Tanda baca','Tanda baca berulang.',m[1]);
+for(const m of t.matchAll(/\b(\p{L}{2,})\s+\1\b/giu))if(!/-/.test(m[0]))add(m,'Efektivitas','Kata berulang “'+m[1]+'”. Jika bukan kata ulang, hapus salah satunya.',m[1]);
+for(const m of t.matchAll(/[.!?]\s+(?=\p{Ll})/gu))add(m,'Kapital','Awal kalimat sebaiknya berhuruf kapital.',null);
+let p=0;for(const s of t.split(/(?<=[.!?])\s+|\n+/)){const n=s.trim().split(/\s+/).filter(Boolean).length;const i=t.indexOf(s,p);p=i+s.length;if(n>30)o.push({i,n:Math.min(s.length,60),type:'Efektivitas',msg:'Kalimat '+n+' kata. Pertimbangkan dipecah (≤ 25 kata lebih mudah dibaca).',lv:'w'})}
+return o.sort((a,b)=>a.i-b.i)}
+const TK={Ejaan:['ejaan'],'Tanda baca':['tanda baca'],Kapital:['huruf kapital'],Ragam:['akhiran','ragam'],Efektivitas:['kalimat efektif'],'Tata bahasa':['kata penghubung']};
+function kcFind(terms){let best=null;docs.forEach(d=>{if(!d.ok)return;d.text.split(/\n+/).forEach((p,n)=>{if(p.length<20)return;const lp=p.toLowerCase();const sc=terms.reduce((a,k)=>a+(lp.includes(k)?1:0),0);if(sc&&(!best||sc>best.sc))best={d,p,n,sc}})});return best}
+function ref(x,t){if(!docs.some(d=>d.ok))return'';const w=t.slice(x.i,x.i+x.n).toLowerCase().trim(),tr=[];if(['Ejaan','Ragam','Tata bahasa','Efektivitas'].includes(x.type)&&w.length>3&&w.length<25){tr.push([w]);if(x.fix&&x.fix.length>3)tr.push([x.fix.toLowerCase()])}if(TK[x.type])tr.push(TK[x.type]);
+for(const q of tr){const h=kcFind(q);if(h)return'<div class="note" style="margin:6px 0 0"><b>Rujukan di Knowledge Center</b> · '+esc(h.d.title)+', paragraf '+(h.n+1)+': <q>'+esc(h.p.slice(0,200))+(h.p.length>200?'…':'')+'</q></div>'}return''}
+let cur=[];
+function run(){const t=$('#txt').value;cur=check(t,$('#lang').value);const w=t.trim().split(/\s+/).filter(Boolean).length,s=t.split(/[.!?]+(\s|$)/).filter(x=>x&&x.trim()).length;
+$('#st').textContent=w+' kata · '+s+' kalimat · rata-rata '+(s?(w/s).toFixed(1):0)+' kata/kalimat';
+$('#res').innerHTML=cur.length?cur.map((x,k)=>'<div class="is '+(x.lv==='e'?'er':'')+'"><span class="t">'+x.type+'</span> · '+esc(x.msg)+'<br><q>…'+esc(t.slice(Math.max(0,x.i-20),x.i+x.n+20).replace(/\n/g,' '))+'…</q>'+ref(x,t)+(x.fix!=null?'<button data-k="'+k+'">Terapkan</button>':'')+'</div>').join(''):(t.trim()?'<p class="ok">Tidak ada temuan dari aturan yang tersedia. Catatan: pemeriksa ini belum membaca isi Knowledge Center untuk menilai teks, hanya mencarikan rujukan pada temuan. Tetap cek ke KBBI/PUEBI.</p>':'<p class="note">Teks masih kosong.</p>');
+$('#res').querySelectorAll('button').forEach(b=>b.onclick=()=>{apply([cur[b.dataset.k]]);run()})}
+function apply(list){let t=$('#txt').value;list.filter(x=>x.fix!=null).sort((a,b)=>b.i-a.i).forEach(x=>{t=t.slice(0,x.i)+x.fix+t.slice(x.i+x.n)});$('#txt').value=t}
+$('#chk').onclick=run;$('#fixall').onclick=()=>{const seen=[];const l=check($('#txt').value,$('#lang').value).filter(x=>x.fix!=null).filter(x=>{if(seen.some(s=>x.i<s.i+s.n&&s.i<x.i+x.n))return false;seen.push(x);return true});apply(l);run()};
+/* Surat */
+const v=i=>$('#'+i).value.trim(),br=s=>esc(s).replace(/\n/g,'<br>');
+$('#mk').onclick=()=>{const kop=v('f_kop').split('\n').filter(Boolean);
+const ttm=v('f_tem').split('\n').filter(Boolean);
+$('#pv').innerHTML='<div class="letter" id="lt"><div class="kop">'+kop.map((x,i)=>'<div style="font-size:'+(i==2?15:13)+'px">'+esc(x)+'</div>').join('')+(v('f_alamat')?'<small>'+esc(v('f_alamat'))+'</small>':'')+'</div>'
++'<table><tr><td style="width:62%"><table><tr><td>Nomor</td><td>:</td><td>'+esc(v('f_no')||'[nomor]')+'</td></tr><tr><td>Sifat</td><td>:</td><td>'+esc($('#f_sifat').value)+'</td></tr><tr><td>Lampiran</td><td>:</td><td>'+esc(v('f_lamp')||'-')+'</td></tr><tr><td>Hal</td><td>:</td><td>'+esc(v('f_hal')||'[hal]')+'</td></tr></table></td><td style="text-align:right">'+esc(v('f_tgl')||'[tempat, tanggal]')+'</td></tr></table>'
++'<p style="margin-top:16px">Yth. '+br(v('f_tuj')||'[tujuan]')+'</p>'+[v('f_buka'),v('f_isi'),v('f_tup')].filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')
++'<div class="ttd">'+esc(v('f_jab')||'[jabatan]')+',<br><br><br><br>'+esc(v('f_nama')||'[nama]')+'</div>'+(ttm.length?'<p style="margin-top:20px">Tembusan:<br>'+ttm.map((x,i)=>(i+1)+'. '+esc(x)).join('<br>')+'</p>':'')+'</div>'};
+$('#tocheck').onclick=()=>{$('#txt').value=[v('f_hal'),v('f_buka'),v('f_isi'),v('f_tup')].filter(Boolean).join('\n\n');$('#lang').value='id';document.querySelector('[data-t=ed]').click();run()};
+$('#cp').onclick=()=>{const e=$('#lt');if(!e)return;const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(x){}$('#cp').textContent='Terpilih, salin dengan Ctrl/Cmd+C';setTimeout(()=>$('#cp').textContent='Salin teks',2500)};
+/* Knowledge Center */
+let docs=[];try{docs=JSON.parse(localStorage.getItem('wd_docs')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('wd_docs',JSON.stringify(docs))}catch(e){}};
+function rl(){$('#k_l').innerHTML=docs.length?docs.map((d,i)=>'<div class="hit"><b>'+esc(d.title)+'</b>'+esc(d.kind)+(d.ref?' · '+esc(d.ref):'')+' <span class="tag '+(d.ok?'':'x')+'">'+(d.ok?'berlaku':'dicabut/tidak berlaku')+'</span> · '+d.text.length+' karakter<br><button class="b g" data-s="'+i+'">Ubah status</button><button class="b g" data-d="'+i+'">Hapus</button></div>').join(''):'<p class="note">Belum ada dokumen.</p>';
+$('#k_l').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{docs[b.dataset.s].ok=!docs[b.dataset.s].ok;save();rl()});
+$('#k_l').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{docs.splice(b.dataset.d,1);save();rl()})}
+$('#k_f').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!$('#k_t').value)$('#k_t').value=f.name.replace(/\.\w+$/,'');const s=$('#k_s');s.textContent='Membaca berkas…';
+try{const ext=f.name.split('.').pop().toLowerCase();let tx='';
+if(ext==='pdf'){if(!window.pdfjsLib)throw new Error('pustaka PDF tidak termuat');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;for(let i=1;i<=pdf.numPages;i++){const c=await(await pdf.getPage(i)).getTextContent();tx+=c.items.map(it=>it.str).join(' ').replace(/\s+/g,' ').replace(/([.;:])\s+(?=[A-Z0-9(])/g,'$1\n')+'\n'}}
+else if(ext==='docx'){if(!window.mammoth)throw new Error('pustaka DOCX tidak termuat');tx=(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+else tx=await f.text();
+$('#k_x').value=tx;s.textContent=tx.trim().length<50?'Hampir tidak ada teks yang terbaca (mungkin PDF pindai).':'Terbaca '+tx.length+' karakter. Klik Simpan untuk memasukkan ke Knowledge Center.'}
+catch(err){s.textContent='Gagal membaca berkas: '+err.message}};
+$('#k_add').onclick=()=>{if(!v('k_t')||!v('k_x'))return;docs.push({title:v('k_t'),kind:$('#k_k').value,ref:v('k_r'),ok:true,text:$('#k_x').value});save();['k_t','k_r','k_x'].forEach(i=>$('#'+i).value='');rl()};
+$('#q_go').onclick=()=>{const q=v('q').toLowerCase().split(/\s+/).filter(x=>x.length>2),out=[];
+docs.forEach(d=>{if($('#q_ok').checked&&!d.ok)return;d.text.split(/\n+/).forEach((p,n)=>{if(p.length<20)return;const lp=p.toLowerCase();let sc=0;q.forEach(k=>{sc+=lp.split(k).length-1});if(sc)out.push({d,p,n,sc})})});
+out.sort((a,b)=>b.sc-a.sc);const top=out.slice(0,8);
+$('#q_r').innerHTML=top.length?top.map(h=>{let t=esc(h.p.length>420?h.p.slice(0,420)+'…':h.p);q.forEach(k=>{t=t.replace(new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>'<mark>'+m+'</mark>')});return'<div class="hit"><b>'+esc(h.d.title)+(h.d.ref?' ('+esc(h.d.ref)+')':'')+' · paragraf '+(h.n+1)+'</b>'+t+'</div>'}).join(''):'<p class="note">'+(docs.length?'Tidak ada paragraf yang cocok.':'Tambahkan dokumen terlebih dahulu.')+'</p>'};
+rl();
+</script></body></html>
